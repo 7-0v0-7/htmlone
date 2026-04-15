@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>博客 - EcoChic 可持续时尚</title>
+    <style>
+        /* 全局样式 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #a8d8b9; /* 柔和绿色 */
+            --secondary-color: #f0f7f4; /* 浅灰绿色 */
+            --accent-color: #ffd1b3; /* 柔和橙色 */
+            --text-color: #4a6b59; /* 深绿灰色 */
+            --light-text: #7d9d8d; /* 浅绿灰色 */
+            --dark-text: #2c3e35; /* 更深的绿色 */
+            --white: #ffffff;
+            --border-color: #d1e0d6;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.7;
+            color: var(--text-color);
+            background-color: var(--secondary-color);
+        }
+
+        /* 头部 */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            padding: 15px 5%;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--text-color);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-color);
+        }
+
+        /* 主要内容 */
+        .main-content {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 40px;
+        }
+
+        /* 博客文章列表 */
+        .blog-posts {
+            background-color: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.05);
+        }
+
+        .blog-header {
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid var(--primary-color);
+        }
+
+        .blog-header h1 {
+            font-size: 2.5rem;
+            color: var(--text-color);
+            margin-bottom: 10px;
+        }
+
+        .blog-header p {
+            color: var(--light-text);
+            font-size: 1.1rem;
+        }
+
+        .posts-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        .post-card {
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 30px;
+            transition: transform 0.3s ease;
+        }
+
+        .post-card:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .post-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .post-image {
+            width: 100%;
+            height: 250px;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .post-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .post-card:hover .post-image img {
+            transform: scale(1.05);
+        }
+
+        .post-category {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            margin-bottom: 15px;
+        }
+
+        .post-title {
+            font-size: 1.6rem;
+            margin-bottom: 15px;
+            color: var(--text-color);
+            text-decoration: none;
+            display: block;
+        }
+
+        .post-title:hover {
+            color: var(--accent-color);
+        }
+
+        .post-meta {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 15px;
+            color: var(--light-text);
+            font-size: 0.9rem;
+        }
+
+        .post-excerpt {
+            color: var(--text-color);
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+
+        .read-more {
+            display: inline-block;
+            color: var(--accent-color);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .read-more:hover {
+            color: var(--text-color);
+        }
+
+        /* 侧边栏 */
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .sidebar-widget {
+            background-color: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.05);
+        }
+
+        .widget-title {
+            font-size: 1.3rem;
+            color: var(--text-color);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--primary-color);
+        }
+
+        /* 搜索框 */
+        .search-form {
+            display: flex;
+        }
+
+        .search-input {
+            flex: 1;
+            padding: 12px 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px 0 0 8px;
+            font-size: 1rem;
+        }
+
+        .search-button {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0 20px;
+            border-radius: 0 8px 8px 0;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .search-button:hover {
+            background-color: var(--text-color);
+        }
+
+        /* 分类列表 */
+        .category-list {
+            list-style: none;
+        }
+
+        .category-list li {
+            margin-bottom: 12px;
+            padding-bottom: 12px;
+            border-bottom: 1px dashed var(--border-color);
+        }
+
+        .category-list li:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .category-link {
+            text-decoration: none;
+            color: var(--text-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: color 0.3s ease;
+        }
+
+        .category-link:hover {
+            color: var(--accent-color);
+        }
+
+        .category-count {
+            background-color: var(--secondary-color);
+            color: var(--text-color);
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 0.8rem;
+        }
+
+        /* 最近文章 */
+        .recent-posts {
+            list-style: none;
+        }
+
+        .recent-post {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px dashed var(--border-color);
+        }
+
+        .recent-post:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .recent-post-image {
+            width: 80px;
+            height: 80px;
+            border-radius: 6px;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .recent-post-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .recent-post-content h4 {
+            font-size: 1rem;
+            margin-bottom: 5px;
+            color: var(--text-color);
+        }
+
+        .recent-post-content .recent-post-date {
+            font-size: 0.8rem;
+            color: var(--light-text);
+        }
+
+        /* 标签云 */
+        .tags-cloud {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .tag-link {
+            display: inline-block;
+            background-color: var(--secondary-color);
+            color: var(--text-color);
+            padding: 5px 15px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .tag-link:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        /* 分页 */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 40px;
+        }
+
+        .page-link {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            line-height: 40px;
+            text-align: center;
+            background-color: white;
+            color: var(--text-color);
+            border: 1px solid var(--border-color);
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .page-link.active {
+            background-color: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        .page-link:hover:not(.active) {
+            background-color: var(--secondary-color);
+        }
+
+        /* 页脚 */
+        footer {
+            background-color: var(--text-color);
+            color: white;
+            padding: 50px 20px 20px;
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 900px) {
+            .main-content {
+                grid-template-columns: 1fr;
+                gap: 30px;
+                margin: 20px auto;
+            }
+            
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .blog-header h1 {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .post-meta {
+                flex-direction: column;
+                gap: 5px;
+            }
+            
+            .recent-post {
+                flex-direction: column;
+            }
+            
+            .recent-post-image {
+                width: 100%;
+                height: 150px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 头部 -->
+    <header>
+        <div class="header-content">
+            <a href="#" class="logo">EcoChic</a>
+            <div class="nav-links">
+                <a href="../index.html">首页</a>
+                <a href="Product Archive.html">产品</a>
+                <a href="About Us.html">关于我们</a>
+                <a href="Blog.html">博客</a>
+                <a href="Privacy Policy.html">隐私政策</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主要内容 -->
+    <div class="main-content">
+        <!-- 博客文章列表 -->
+        <main class="blog-posts">
+            <div class="blog-header">
+                <h1>可持续时尚博客</h1>
+                <p>探索环保时尚趋势、可持续生活方式和我们的品牌故事</p>
+            </div>
+
+            <div class="posts-grid">
+                <!-- 文章 1 -->
+                <article class="post-card">
+                    <div class="post-image">
+                        <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="可持续时尚">
+                    </div>
+                    <span class="post-category">可持续性</span>
+                    <a href="#" class="post-title">如何打造可持续的胶囊衣橱</a>
+                    <div class="post-meta">
+                        <span>作者: Sarah Johnson</span>
+                        <span>•</span>
+                        <span>2026年4月10日</span>
+                        <span>•</span>
+                        <span>阅读时间: 5分钟</span>
+                    </div>
+                    <p class="post-excerpt">
+                        了解如何构建一个既时尚又环保的胶囊衣橱。我们将分享选择高质量、多功能单品的技巧，以及如何最大化每件衣服的穿搭可能性。通过减少购买量、增加使用率，您不仅能节省金钱，还能减少对环境的影响。
+                    </p>
+                    <a href="#" class="read-more">继续阅读 →</a>
+                </article>
+
+                <!-- 文章 2 -->
+                <article class="post-card">
+                    <div class="post-image">
+                        <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="环保材料">
+                    </div>
+                    <span class="post-category">材料创新</span>
+                    <a href="#" class="post-title">新型环保面料：菠萝叶纤维与海藻纤维的应用</a>
+                    <div class="post-meta">
+                        <span>作者: Michael Chen</span>
+                        <span>•</span>
+                        <span>2026年4月5日</span>
+                        <span>•</span>
+                        <span>阅读时间: 7分钟</span>
+                    </div>
+                    <p class="post-excerpt">
+                        探索时尚界最新的可持续材料创新。菠萝叶纤维和海藻纤维正在改变我们对纺织品的认知。这些植物基材料不仅环保，还具有优异的性能特性，为可持续时尚开辟了新的可能性。
+                    </p>
+                    <a href="#" class="read-more">继续阅读 →</a>
+                </article>
+
+                <!-- 文章 3 -->
+                <article class="post-card">
+                    <div class="post-image">
+                        <img src="https://images.unsplash.com/photo-1556228453-efd6c1ff04f6?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="循环经济">
+                    </div>
+                    <span class="post-category">循环经济</span>
+                    <a href="#" class="post-title">衣物回收与升级再造：赋予旧衣新生命</a>
+                    <div class="post-meta">
+                        <span>作者: Emma Rodriguez</span>
+                        <span>•</span>
+                        <span>2026年3月28日</span>
+                        <span>•</span>
+                        <span>阅读时间: 6分钟</span>
+                    </div>
+                    <p class="post-excerpt">
+                        发现如何通过衣物回收和升级再造来延长服装生命周期。我们将介绍几种简单的方法，让您可以将不再穿着的衣服转化为全新的时尚单品，同时减少纺织废料对环境的影响。
+                    </p>
+                    <a href="#" class="read-more">继续阅读 →</a>
+                </article>
+
+                <!-- 文章 4 -->
+                <article class="post-card">
+                    <div class="post-image">
+                        <img src="https://images.unsplash.com/photo-1556228453-efd6c1ff04f6?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="时尚趋势">
+                    </div>
+                    <span class="post-category">时尚趋势</span>
+                    <a href="#" class="post-title">2026春夏可持续时尚趋势预测</a>
+                    <div class="post-meta">
+                        <span>作者: Lisa Wang</span>
+                        <span>•</span>
+                        <span>2026年3月20日</span>
+                        <span>•</span>
+                        <span>阅读时间: 8分钟</span>
+                    </div>
+                    <p class="post-excerpt">
+                        从T台到街头，可持续时尚正在引领新的潮流。我们分析了即将到来的春夏季节中，哪些环保面料、色彩和设计元素将成为主流。了解如何将这些趋势融入您的日常穿搭，同时保持环保意识。
+                    </p>
+                    <a href="#" class="read-more">继续阅读 →</a>
+                </article>
+
+                <!-- 文章 5 -->
+                <article class="post-card">
+                    <div class="post-image">
+                        <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="品牌故事">
+                    </div>
+                    <span class="post-category">品牌故事</span>
+                    <a href="#" class="post-title">从农场到衣橱：我们的供应链之旅</a>
+                    <div class="post-meta">
+                        <span>作者: David Kim</span>
+                        <span>•</span>
+                        <span>2026年3月15日</span>
+                        <span>•</span>
+                        <span>阅读时间: 10分钟</span>
+                    </div>
+                    <p class="post-excerpt">
+                        了解我们如何确保从原材料采购到成品交付的每一个环节都符合可持续标准。跟随我们深入合作的有机农场和道德制造工厂，见证一件EcoChic产品诞生的全过程，以及我们如何保障工人的权益。
+                    </p>
+                    <a href="#" class="read-more">继续阅读 →</a>
+                </article>
+            </div>
+
+            <!-- 分页 -->
+            <div class="pagination">
+                <a href="#" class="page-link active">1</a>
+                <a href="#" class="page-link">2</a>
+                <a href="#" class="page-link">3</a>
+                <a href="#" class="page-link">...</a>
+            </div>
+        </main>
+
+        <!-- 侧边栏 -->
+        <aside class="sidebar">
+            <!-- 搜索框 -->
+            <div class="sidebar-widget">
+                <h3 class="widget-title">搜索文章</h3>
+                <form class="search-form">
+                    <input type="text" class="search-input" placeholder="输入关键词...">
+                    <button type="submit" class="search-button">搜索</button>
+                </form>
+            </div>
+
+            <!-- 分类 -->
+            <div class="sidebar-widget">
+                <h3 class="widget-title">文章分类</h3>
+                <ul class="category-list">
+                    <li>
+                        <a href="#" class="category-link">
+                            可持续性
+                            <span class="category-count">12</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="category-link">
+                            材料创新
+                            <span class="category-count">8</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="category-link">
+                            循环经济
+                            <span class="category-count">5</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="category-link">
+                            时尚趋势
+                            <span class="category-count">15</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="category-link">
+                            品牌故事
+                            <span class="category-count">7</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="category-link">
+                            生活方式
+                            <span class="category-count">9</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- 最近文章 -->
+            <div class="sidebar-widget">
+                <h3 class="widget-title">最近文章</h3>
+                <ul class="recent-posts">
+                    <li class="recent-post">
+                        <div class="recent-post-image">
+                            <img src="https://images.unsplash.com/photo-1556228453-efd6c1ff04f6?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="胶囊衣橱">
+                        </div>
+                        <div class="recent-post-content">
+                            <a href="#"><h4>如何打造可持续的胶囊衣橱</h4></a>
+                            <span class="recent-post-date">2026年4月10日</span>
+                        </div>
+                    </li>
+                    <li class="recent-post">
+                        <div class="recent-post-image">
+                            <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="环保材料">
+                        </div>
+                        <div class="recent-post-content">
+                            <a href="#"><h4>新型环保面料：菠萝叶纤维与海藻纤维的应用</h4></a>
+                            <span class="recent-post-date">2026年4月5日</span>
+                        </div>
+                    </li>
+                    <li class="recent-post">
+                        <div class="recent-post-image">
+                            <img src="https://images.unsplash.com/photo-1556228453-efd6c1ff04f6?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="循环经济">
+                        </div>
+                        <div class="recent-post-content">
+                            <a href="#"><h4>衣物回收与升级再造：赋予旧衣新生命</h4></a>
+                            <span class="recent-post-date">2026年3月28日</span>
+                        </div>
+                    </li>
+                    <li class="recent-post">
+                        <div class="recent-post-image">
+                            <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="时尚趋势">
+                        </div>
+                        <div class="recent-post-content">
+                            <a href="#"><h4>2026春夏可持续时尚趋势预测</h4></a>
+                            <span class="recent-post-date">2026年3月20日</span>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- 标签云 -->
+            <div class="sidebar-widget">
+                <h3 class="widget-title">热门标签</h3>
+                <div class="tags-cloud">
+                    <a href="#" class="tag-link">可持续时尚</a>
+                    <a href="#" class="tag-link">环保材料</a>
+                    <a href="#" class="tag-link">有机棉</a>
+                    <a href="#" class="tag-link">循环经济</a>
+                    <a href="#" class="tag-link">慢时尚</a>
+                    <a href="#" class="tag-link">道德制造</a>
+                    <a href="#" class="tag-link">零废料</a>
+                    <a href="#" class="tag-link">再生纤维</a>
+                    <a href="#" class="tag-link">绿色生活</a>
+                    <a href="#" class="tag-link">胶囊衣橱</a>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="footer-content">
+            <h3>EcoChic 可持续时尚</h3>
+            <p>为地球而设计，为未来而时尚</p>
+            <p>&copy; 2026 EcoChic. 保留所有权利。</p>
+        </div>
+    </footer>
+</body>
+</html>

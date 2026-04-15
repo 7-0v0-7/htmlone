@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>关于我们 - EcoChic 可持续时尚</title>
+    <style>
+        /* 全局样式 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #a8d8b9; /* 柔和绿色 */
+            --secondary-color: #f0f7f4; /* 浅灰绿色 */
+            --accent-color: #ffd1b3; /* 柔和橙色 */
+            --text-color: #4a6b59; /* 深绿灰色 */
+            --light-text: #7d9d8d; /* 浅绿灰色 */
+            --dark-text: #2c3e35; /* 更深的绿色 */
+            --white: #ffffff;
+            --border-color: #d1e0d6;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--secondary-color);
+        }
+
+        /* 头部 */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            padding: 15px 5%;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--text-color);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-color);
+        }
+
+        /* 英雄区域 */
+        .hero {
+            position: relative;
+            height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            overflow: hidden;
+            margin-top: 60px;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(240, 247, 244, 0.7), rgba(240, 247, 244, 0.7));
+            z-index: 1;
+        }
+
+        .hero-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 0;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            padding: 20px;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            color: var(--text-color);
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1s forwards 0.5s;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            color: var(--light-text);
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1s forwards 0.8s;
+        }
+
+        /* 通用部分样式 */
+        .section {
+            padding: 100px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: var(--text-color);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.2rem;
+            margin-bottom: 50px;
+            color: var(--light-text);
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* 我们的故事部分 */
+        .story {
+            background-color: white;
+        }
+
+        .story-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .story-text {
+            flex: 1;
+            opacity: 0;
+            transform: translateX(-50px);
+        }
+
+        .story-image {
+            flex: 1;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            opacity: 0;
+            transform: translateX(50px);
+        }
+
+        .story-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .story-image img:hover {
+            transform: scale(1.05);
+        }
+
+        /* 我们的使命部分 */
+        .mission {
+            background: linear-gradient(to bottom, var(--primary-color), var(--secondary-color));
+        }
+
+        .mission-content {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .mission-text {
+            font-size: 1.3rem;
+            line-height: 1.8;
+            margin-bottom: 40px;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .value-card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .value-icon {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+
+        .value-title {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: var(--text-color);
+        }
+
+        /* 我们的团队部分 */
+        .team {
+            background-color: white;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+        }
+
+        .team-member {
+            text-align: center;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .member-photo {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin: 0 auto 25px;
+            border: 5px solid var(--primary-color);
+            position: relative;
+        }
+
+        .member-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .member-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(168, 216, 185, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .member-photo:hover .member-overlay {
+            opacity: 1;
+        }
+
+        .member-name {
+            font-size: 1.4rem;
+            margin-bottom: 8px;
+            color: var(--text-color);
+        }
+
+        .member-role {
+            color: var(--accent-color);
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+        }
+
+        .member-bio {
+            color: var(--light-text);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .social-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background-color: var(--primary-color);
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-link:hover {
+            background-color: var(--text-color);
+            transform: translateY(-3px);
+        }
+
+        /* 数字统计部分 */
+        .stats {
+            background-color: var(--secondary-color);
+            padding: 80px 20px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 30px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            color: var(--text-color);
+        }
+
+        /* 页脚 */
+        footer {
+            background-color: var(--text-color);
+            color: white;
+            padding: 50px 20px 20px;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .social-links-footer {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .social-links-footer a {
+            display: inline-block;
+            width: 50px;
+            height: 50px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-links-footer a:hover {
+            background-color: var(--accent-color);
+            transform: translateY(-5px);
+        }
+
+        /* 动画定义 */
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* 滚动动画类 */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-in.appear {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 900px) {
+            .story-content {
+                flex-direction: column;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.2rem;
+            }
+
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .hero {
+                height: 70vh;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .section {
+                padding: 60px 20px;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 头部 -->
+    <header>
+        <div class="header-content">
+            <a href="#" class="logo">EcoChic</a>
+            <div class="nav-links">
+                <a href="../index.html">首页</a>
+                <a href="Product Archive.html">产品</a>
+                <a href="#our-story">我们的故事</a>
+                <a href="#our-mission">我们的使命</a>
+                <a href="#our-team">我们的团队</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 英雄区域 -->
+    <section class="hero">
+        <img src="https://images.unsplash.com/photo-1539109139829-d91aecb6caea?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80" alt="EcoChic团队工作场景" class="hero-image">
+        <div class="hero-content">
+            <h1>关于我们</h1>
+            <p>致力于可持续时尚的先锋品牌</p>
+        </div>
+    </section>
+
+    <!-- 我们的故事部分 -->
+    <section class="section story" id="our-story">
+        <h2 class="section-title fade-in">我们的故事</h2>
+        <p class="section-subtitle fade-in">从一个简单的想法开始，到成为可持续时尚的领导者</p>
+        
+        <div class="story-content">
+            <div class="story-text fade-in">
+                <p>2018年，创始人Sarah Johnson在一次前往孟加拉国的旅行中，亲眼目睹了快时尚产业对环境和工人的负面影响。这一经历深深震撼了她，促使她思考如何将环保理念与时尚设计相结合。</p>
+                <br>
+                <p>回到家乡后，Sarah开始着手创建EcoChic。她的目标很简单：创造美丽、时尚、耐用的服装，同时最小化对环境的影响。经过数月的研究和开发，我们推出了第一款由有机棉制成的基础T恤。</p>
+                <br>
+                <p>如今，EcoChic已成为可持续时尚领域的知名品牌。我们与全球各地的有机农场和道德制造商合作，生产出高质量、环保的时尚单品。我们的产品不仅受到消费者的喜爱，也得到了行业专家的认可。</p>
+                <br>
+                <p>我们相信，每一次购买都是一次投票。选择EcoChic，就是选择一个更美好的未来。</p>
+            </div>
+            <div class="story-image fade-in">
+                <img src="https://images.unsplash.com/photo-1556228453-efd6c1ff04f6?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="EcoChic早期工作场景">
+            </div>
+        </div>
+    </section>
+
+    <!-- 数字统计部分 -->
+    <section class="stats">
+        <div class="stats-grid">
+            <div class="stat-item fade-in">
+                <div class="stat-number">8+</div>
+                <div class="stat-label">运营年数</div>
+            </div>
+            <div class="stat-item fade-in">
+                <div class="stat-number">500K+</div>
+                <div class="stat-label">件产品售出</div>
+            </div>
+            <div class="stat-item fade-in">
+                <div class="stat-number">1M+</div>
+                <div class="stat-label">升水节省</div>
+            </div>
+            <div class="stat-item fade-in">
+                <div class="stat-number">75%</div>
+                <div class="stat-label">碳排放减少</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 我们的使命部分 -->
+    <section class="section mission" id="our-mission">
+        <h2 class="section-title fade-in">我们的使命</h2>
+        <p class="section-subtitle fade-in">重新定义时尚，创造一个更可持续的未来</p>
+        
+        <div class="mission-content">
+            <div class="mission-text fade-in">
+                <p>我们的使命是证明时尚可以是可持续的、道德的，同时依然美丽迷人。我们致力于在整个价值链中实施最高的环境和社会标准，从原材料采购到最终产品的交付。</p>
+            </div>
+            
+            <div class="values-grid">
+                <div class="value-card fade-in">
+                    <div class="value-icon">🌱</div>
+                    <h3 class="value-title">环保材料</h3>
+                    <p>我们只使用有机、回收和可持续的材料，确保对环境的影响最小化。</p>
+                </div>
+                <div class="value-card fade-in">
+                    <div class="value-icon">🤝</div>
+                    <h3 class="value-title">公平贸易</h3>
+                    <p>我们与所有供应商建立长期合作关系，确保工人享有公平工资和安全的工作环境。</p>
+                </div>
+                <div class="value-card fade-in">
+                    <div class="value-icon">♻️</div>
+                    <h3 class="value-title">循环经济</h3>
+                    <p>我们推行产品回收计划，延长产品生命周期，减少浪费。</p>
+                </div>
+                <div class="value-card fade-in">
+                    <div class="value-icon"> Transparency</div>
+                    <h3 class="value-title">透明度</h3>
+                    <p>我们公开分享供应链信息，让消费者了解他们购买的产品背后的故事。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 我们的团队部分 -->
+    <section class="section team" id="our-team">
+        <h2 class="section-title fade-in">我们的团队</h2>
+        <p class="section-subtitle fade-in">一群热衷于可持续时尚的专业人士</p>
+        
+        <div class="team-grid">
+            <div class="team-member fade-in">
+                <div class="member-photo">
+                    <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Sarah Johnson">
+                    <div class="member-overlay">
+                        <span>LinkedIn</span>
+                    </div>
+                </div>
+                <div class="member-name">Sarah Johnson</div>
+                <div class="member-role">创始人兼CEO</div>
+                <div class="member-bio">
+                    拥有纺织工程学位和可持续发展硕士学位，在时尚行业有10年经验。
+                </div>
+                <div class="social-links">
+                    <a href="#" class="social-link">in</a>
+                    <a href="#" class="social-link">tw</a>
+                </div>
+            </div>
+            
+            <div class="team-member fade-in">
+                <div class="member-photo">
+                    <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Michael Chen">
+                    <div class="member-overlay">
+                        <span>LinkedIn</span>
+                    </div>
+                </div>
+                <div class="member-name">Michael Chen</div>
+                <div class="member-role">首席设计师</div>
+                <div class="member-bio">
+                    曾任职于多家知名时尚品牌，擅长将可持续理念融入时尚设计。
+                </div>
+                <div class="social-links">
+                    <a href="#" class="social-link">in</a>
+                    <a href="#" class="social-link">ig</a>
+                </div>
+            </div>
+            
+            <div class="team-member fade-in">
+                <div class="member-photo">
+                    <img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Emma Rodriguez">
+                    <div class="member-overlay">
+                        <span>LinkedIn</span>
+                    </div>
+                </div>
+                <div class="member-name">Emma Rodriguez</div>
+                <div class="member-role">可持续发展总监</div>
+                <div class="member-bio">
+                    环境科学专家，负责监督所有环保合规事项和认证流程。
+                </div>
+                <div class="social-links">
+                    <a href="#" class="social-link">in</a>
+                    <a href="#" class="social-link">tw</a>
+                </div>
+            </div>
+            
+            <div class="team-member fade-in">
+                <div class="member-photo">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="David Kim">
+                    <div class="member-overlay">
+                        <span>LinkedIn</span>
+                    </div>
+                </div>
+                <div class="member-name">David Kim</div>
+                <div class="member-role">供应链经理</div>
+                <div class="member-bio">
+                    确保所有供应商符合我们的可持续标准和道德规范。
+                </div>
+                <div class="social-links">
+                    <a href="#" class="social-link">in</a>
+                    <a href="#" class="social-link">tw</a>
+                </div>
+            </div>
+            
+            <div class="team-member fade-in">
+                <div class="member-photo">
+                    <img src="https://images.unsplash.com/photo-1489424731084-a5d8b219a5bb?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Lisa Wang">
+                    <div class="member-overlay">
+                        <span>LinkedIn</span>
+                    </div>
+                </div>
+                <div class="member-name">Lisa Wang</div>
+                <div class="member-role">营销总监</div>
+                <div class="member-bio">
+                    专注于推广可持续时尚理念，与消费者建立情感连接。
+                </div>
+                <div class="social-links">
+                    <a href="#" class="social-link">in</a>
+                    <a href="#" class="social-link">fb</a>
+                </div>
+            </div>
+            
+            <div class="team-member fade-in">
+                <div class="member-photo">
+                    <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="James Wilson">
+                    <div class="member-overlay">
+                        <span>LinkedIn</span>
+                    </div>
+                </div>
+                <div class="member-name">James Wilson</div>
+                <div class="member-role">研发主管</div>
+                <div class="member-bio">
+                    领导新材料和新技术的研发，推动可持续创新。
+                </div>
+                <div class="social-links">
+                    <a href="#" class="social-link">in</a>
+                    <a href="#" class="social-link">tw</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="footer-content">
+            <h3>EcoChic 可持续时尚</h3>
+            <p>为地球而设计，为未来而时尚</p>
+            <div class="social-links-footer">
+                <a href="#">FB</a>
+                <a href="#">IG</a>
+                <a href="#">TW</a>
+                <a href="#">PT</a>
+            </div>
+            <p>&copy; 2026 EcoChic. 保留所有权利。</p>
+        </div>
+    </footer>
+
+    <script>
+        // 滚动动画功能
+        document.addEventListener('DOMContentLoaded', function() {
+            const fadeElements = document.querySelectorAll('.fade-in');
+            
+            const appearOptions = {
+                threshold: 0.15,
+                rootMargin: "0px 0px -100px 0px"
+            };
+            
+            const appearOnScroll = new IntersectionObserver(function(entries, appearOnScroll) {
+                entries.forEach(entry => {
+                    if (!entry.isIntersecting) {
+                        return;
+                    } else {
+                        entry.target.classList.add('appear');
+                        appearOnScroll.unobserve(entry.target);
+                    }
+                });
+            }, appearOptions);
+            
+            fadeElements.forEach(element => {
+                appearOnScroll.observe(element);
+            });
+            
+            // 平滑滚动导航
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+                    
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>

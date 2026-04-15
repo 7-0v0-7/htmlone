@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>产品分类 - EcoChic 可持续时尚</title>
+    <style>
+        /* 全局样式 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #a8d8b9; /* 柔和绿色 */
+            --secondary-color: #f0f7f4; /* 浅灰绿色 */
+            --accent-color: #ffd1b3; /* 柔和橙色 */
+            --text-color: #4a6b59; /* 深绿灰色 */
+            --light-text: #7d9d8d; /* 浅绿灰色 */
+            --dark-text: #2c3e35; /* 更深的绿色 */
+            --white: #ffffff;
+            --border-color: #d1e0d6;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--secondary-color);
+        }
+
+        /* 头部 */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            padding: 15px 5%;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--text-color);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-color);
+        }
+
+        /* 主要内容 */
+        .main-content {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .page-header h1 {
+            font-size: 2.5rem;
+            color: var(--text-color);
+            margin-bottom: 15px;
+        }
+
+        .page-header p {
+            color: var(--light-text);
+            font-size: 1.2rem;
+        }
+
+        /* 分类筛选 */
+        .filters {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 10px 20px;
+            background-color: white;
+            color: var(--text-color);
+            border: 1px solid var(--border-color);
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn.active,
+        .filter-btn:hover {
+            background-color: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        /* 产品网格 */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .product-image {
+            height: 250px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.1);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background-color: var(--accent-color);
+            color: var(--text-color);
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .product-info {
+            padding: 20px;
+        }
+
+        .product-title {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: var(--text-color);
+        }
+
+        .product-description {
+            color: var(--light-text);
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            height: 60px;
+            overflow: hidden;
+        }
+
+        .product-price {
+            color: var(--accent-color);
+            font-weight: bold;
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .view-details-btn {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            background-color: var(--primary-color);
+            color: white;
+            text-align: center;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: background-color 0.3s ease;
+        }
+
+        .view-details-btn:hover {
+            background-color: #8bc5a0;
+        }
+
+        /* 购物车按钮 */
+        .add-to-cart-btn {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            background-color: var(--accent-color);
+            color: var(--text-color);
+            text-align: center;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 500;
+            margin-top: 10px;
+            transition: background-color 0.3s ease;
+        }
+
+        .add-to-cart-btn:hover {
+            background-color: #ffb88a;
+        }
+
+        /* 页脚 */
+        footer {
+            background-color: var(--text-color);
+            color: white;
+            padding: 50px 20px 20px;
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 900px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .main-content {
+                padding: 0 10px;
+            }
+            
+            .page-header h1 {
+                font-size: 2rem;
+            }
+            
+            .filters {
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 头部 -->
+    <header>
+        <div class="header-content">
+            <a href="index.html" class="logo">EcoChic</a>
+            <div class="nav-links">
+                <a href="../index.html">首页</a>
+                <a href="About Us.html">关于我们</a>
+                <a href="Blog.html">博客</a>
+                <a href="Contact Us.html">联系我们</a>
+                <a href="Privacy Policy.html">隐私政策</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主要内容 -->
+    <div class="main-content">
+        <div class="page-header">
+            <h1>我们的产品</h1>
+            <p>探索我们的可持续时尚系列</p>
+        </div>
+
+        <!-- 分类筛选 -->
+        <div class="filters">
+            <button class="filter-btn active" data-category="all">全部</button>
+            <button class="filter-btn" data-category="tops">上装</button>
+            <button class="filter-btn" data-category="bottoms">下装</button>
+            <button class="filter-btn" data-category="dresses">连衣裙</button>
+            <button class="filter-btn" data-category="outerwear">外套</button>
+        </div>
+
+        <!-- 产品网格 -->
+        <div class="product-grid">
+            <!-- 产品1 -->
+            <div class="product-card" data-category="tops">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1525507119028-ed4c629a60a3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="有机棉基础款T恤">
+                    <div class="product-badge">热销</div>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">有机棉基础款T恤</h3>
+                    <p class="product-description">采用100%有机棉，无化学染料，柔软亲肤，透气性佳。</p>
+                    <div class="product-price">¥299</div>
+                    <a href="Product Page.html" class="view-details-btn">查看详情</a>
+                    <a href="#" class="add-to-cart-btn" data-product-id="1" data-product-name="有机棉基础款T恤" data-product-price="299">加入购物车</a>
+                </div>
+            </div>
+
+            <!-- 产品2 -->
+            <div class="product-card" data-category="dresses">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="亚麻夏日连衣裙">
+                    <div class="product-badge">新品</div>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">亚麻夏日连衣裙</h3>
+                    <p class="product-description">天然亚麻面料，透气舒适，简约优雅的设计。</p>
+                    <div class="product-price">¥599</div>
+                    <a href="Product Page.html" class="view-details-btn">查看详情</a>
+                    <a href="#" class="add-to-cart-btn" data-product-id="2" data-product-name="亚麻夏日连衣裙" data-product-price="599">加入购物车</a>
+                </div>
+            </div>
+
+            <!-- 产品3 -->
+            <div class="product-card" data-category="outerwear">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1541099649105-f69ad21f3246?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="再生聚酯风衣">
+                    <div class="product-badge">环保</div>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">再生聚酯风衣</h3>
+                    <p class="product-description">由回收塑料瓶制成，防水透气，时尚实用。</p>
+                    <div class="product-price">¥899</div>
+                    <a href="Product Page.html" class="view-details-btn">查看详情</a>
+                    <a href="#" class="add-to-cart-btn" data-product-id="3" data-product-name="再生聚酯风衣" data-product-price="899">加入购物车</a>
+                </div>
+            </div>
+
+            <!-- 产品4 -->
+            <div class="product-card" data-category="bottoms">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1593030103066-0093718efeb9?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="天丝休闲裤">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">天丝休闲裤</h3>
+                    <p class="product-description">源自天然木浆，柔软亲肤，垂坠感佳。</p>
+                    <div class="product-price">¥499</div>
+                    <a href="Product Page.html" class="view-details-btn">查看详情</a>
+                    <a href="#" class="add-to-cart-btn" data-product-id="4" data-product-name="天丝休闲裤" data-product-price="499">加入购物车</a>
+                </div>
+            </div>
+
+            <!-- 产品5 -->
+            <div class="product-card" data-category="tops">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="竹纤维衬衫">
+                    <div class="product-badge">推荐</div>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">竹纤维休闲衬衫</h3>
+                    <p class="product-description">天然抗菌，环保可降解，舒适透气。</p>
+                    <div class="product-price">¥399</div>
+                    <a href="Product Page.html" class="view-details-btn">查看详情</a>
+                    <a href="#" class="add-to-cart-btn" data-product-id="5" data-product-name="竹纤维休闲衬衫" data-product-price="399">加入购物车</a>
+                </div>
+            </div>
+
+            <!-- 产品6 -->
+            <div class="product-card" data-category="dresses">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="有机羊毛衫">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">有机美利奴羊毛衫</h3>
+                    <p class="product-description">来自自由放养绵羊，温暖舒适，弹性佳。</p>
+                    <div class="product-price">¥799</div>
+                    <a href="Product Page.html" class="view-details-btn">查看详情</a>
+                    <a href="#" class="add-to-cart-btn" data-product-id="6" data-product-name="有机美利奴羊毛衫" data-product-price="799">加入购物车</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="footer-content">
+            <h3>EcoChic 可持续时尚</h3>
+            <p>为地球而设计，为未来而时尚</p>
+            <p>&copy; 2026 EcoChic. 保留所有权利。</p>
+        </div>
+    </footer>
+
+    <script>
+        // 分类筛选功能
+        document.querySelectorAll('.filter-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                // 移除所有按钮的激活状态
+                document.querySelectorAll('.filter-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                
+                // 为当前按钮添加激活状态
+                this.classList.add('active');
+                
+                const category = this.getAttribute('data-category');
+                
+                // 过滤产品
+                document.querySelectorAll('.product-card').forEach(card => {
+                    if (category === 'all' || card.getAttribute('data-category') === category) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // 添加到购物车功能
+        document.querySelectorAll('.add-to-cart-btn').forEach(button => {
+            button.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const productId = this.getAttribute('data-product-id');
+                const productName = this.getAttribute('data-product-name');
+                const productPrice = this.getAttribute('data-product-price');
+                
+                // 创建购物车项目对象
+                const cartItem = {
+                    id: productId,
+                    name: productName,
+                    price: parseFloat(productPrice),
+                    quantity: 1
+                };
+                
+                // 获取现有购物车数据
+                let cart = JSON.parse(localStorage.getItem('cart')) || [];
+                
+                // 检查商品是否已在购物车中
+                const existingItemIndex = cart.findIndex(item => item.id === productId);
+                
+                if (existingItemIndex > -1) {
+                    // 如果存在，则增加数量
+                    cart[existingItemIndex].quantity += 1;
+                } else {
+                    // 如果不存在，则添加新商品
+                    cart.push(cartItem);
+                }
+                
+                // 保存更新后的购物车数据
+                localStorage.setItem('cart', JSON.stringify(cart));
+                
+                // 显示成功消息
+                alert(`${productName} 已成功添加到购物车！`);
+                
+                // 可选：更新购物车图标上的计数
+                updateCartCount();
+            });
+        });
+
+        // 更新购物车计数
+        function updateCartCount() {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const totalItems = cart.reduce((total, item) => total + item.quantity, 0);
+            
+            // 这里可以更新页面上的购物车图标计数
+            // 例如：document.getElementById('cart-count').textContent = totalItems;
+        }
+
+        // 页面加载时初始化购物车计数
+        document.addEventListener('DOMContentLoaded', updateCartCount);
+    </script>
+</body>
+</html>
